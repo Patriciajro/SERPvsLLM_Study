@@ -1,0 +1,45 @@
+{
+  "adapterId": "chatgpt-web-v1",
+  "systemId": "chatgpt",
+  "version": "1.0.0",
+  "startUrl": "https://chatgpt.com",
+  "steps": [
+    {
+      "name": "LoginCheckpoint",
+      "action": "wait",
+      "selector": "",
+      "requiresLogin": true,
+      "isExtractionStep": false
+    },
+    {
+      "name": "PromptInput",
+      "action": "type",
+      "selector": "div.ProseMirror[contenteditable='true'], p[data-placeholder='Ask anything'], #prompt-textarea, textarea[data-testid='prompt-textarea'], textarea[placeholder*='Message'], form textarea, main textarea, [contenteditable='true'][role='textbox'], [contenteditable='true']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "SubmitPrompt",
+      "action": "click",
+      "selector": "button#composer-submit-button, button[data-testid='send-button'], button[aria-label*='Send prompt'], button[aria-label*='Send'], form button[type='submit']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "ResponseLinks",
+      "action": "extract",
+      "selector": "article[data-turn='assistant'] a[href], article[data-testid^='conversation-turn'] a[href], div[data-message-author-role='assistant'] a[href]",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "article[data-turn='assistant'], article[data-testid^='conversation-turn'], div[data-message-author-role='assistant'], main",
+    "linkSelector": "article[data-turn='assistant'] a[href], article[data-testid^='conversation-turn'] a[href], div[data-message-author-role='assistant'] a[href]",
+    "nextPageSelector": null,
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const selectors=[\"article[data-turn='assistant'] a[href]\",\"article[data-testid^='conversation-turn'] a[href]\",\"div[data-message-author-role='assistant'] a[href]\"]; const links=[...new Set(selectors.flatMap(s=>[...document.querySelectorAll(s)]))].filter(a=>!a.closest(\"div[data-testid='products-widget']\")).map(a=>a.href).filter(Boolean).filter(h=>/^https?:\\/\\//i.test(h)); return JSON.stringify({ links:[...new Set(links)] }); })();"
+  }
+}

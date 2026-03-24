@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="App.Adapters/App.Adapters.csproj" />
+  <Project Path="App.Core/App.Core.csproj" />
+  <Project Path="App.Diagnostics/App.Diagnostics.csproj" />
+  <Project Path="App.Downloader/App.Downloader.csproj" />
+  <Project Path="App.Persistence/App.Persistence.csproj" />
+  <Project Path="App.SeoAudit/App.SeoAudit.csproj" />
+  <Project Path="App.Tests/App.Tests.csproj" />
+  <Project Path="App.UI/App.UI.csproj" />
+</Solution>

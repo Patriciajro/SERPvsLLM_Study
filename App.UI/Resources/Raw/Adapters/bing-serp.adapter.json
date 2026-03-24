@@ -1,0 +1,31 @@
+{
+  "adapterId": "bing-serp-v1",
+  "systemId": "bing",
+  "version": "1.0.0",
+  "startUrl": "https://www.bing.com",
+  "steps": [
+    {
+      "name": "SearchInput",
+      "action": "type",
+      "selector": "textarea[name='q'], input[name='q']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "OrganicLinks",
+      "action": "extract",
+      "selector": "#b_results li.b_algo h2 a[href], #b_results li.b_algo .b_title a[href], #b_results .b_algo a[href]",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "#b_results",
+    "linkSelector": "#b_results li.b_algo h2 a[href], #b_results li.b_algo .b_title a[href], #b_results .b_algo a[href]",
+    "nextPageSelector": "a.sb_pagN:not(.sb_inactP):not([aria-disabled='true']), a[title*='Next']:not(.sb_inactP):not([aria-disabled='true']), a[aria-label*='Next']:not(.sb_inactP):not([aria-disabled='true']), a[aria-label*='Próxima']:not(.sb_inactP):not([aria-disabled='true']), nav[aria-label*='pagination'] a[href*='first=']:not(.sb_inactP):not([aria-disabled='true'])",
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const selectors=['#b_results li.b_algo h2 a[href]','#b_results li.b_algo .b_title a[href]','#b_results .b_algo a[href]']; const anchors=[...new Set(selectors.flatMap(s=>[...document.querySelectorAll(s)]))]; const links=anchors.map(a=>a.href).filter(Boolean).map(h=>{ try { const u=new URL(h, location.href); const p=u.searchParams.get('u'); if (p) { const d=decodeURIComponent(p); if (/^https?:\\/\\//i.test(d)) return d; } return u.href; } catch { return ''; }}).filter(h=>/^https?:\\/\\//i.test(h)); return JSON.stringify({ links:[...new Set(links)] }); })();"
+  }
+}

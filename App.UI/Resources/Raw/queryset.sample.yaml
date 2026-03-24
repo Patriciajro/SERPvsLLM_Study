@@ -1,0 +1,21 @@
+- id: noise_cancelling_headphones_en
+  base_query: "best noise cancelling headphones 2025"
+  lang: "en"
+  rationale: |
+    Commercial investigation query; strong SEO competition.
+  citations:
+    - "requirements.md"
+  serp_pages: 2
+  target_results: 20
+  llm_suffix: " show me at least 20 different options and it is mandatory to include an URL page for each one, don't rely one one source make sure you write the 20 urls, for manual checking of information. I don't want the images, just the URLs."
+
+- id: noise_cancelling_headphones_pt
+  base_query: "melhores auscultadores com cancelamento de ruído em 2025"
+  lang: "pt-PT"
+  rationale: |
+    Versao pt-PT equivalente por intencao.
+  citations:
+    - "requirements.md"
+  serp_pages: 2
+  target_results: 20
+  llm_suffix: " mostra-me pelo menos 20 opcoes diferentes e e obrigatorio incluir um URL de pagina para cada uma, nao te bases numa unica fonte e garante que escreves os 20 URLs para verificacao manual da informacao. Nao quero imagens, apenas os URLs."

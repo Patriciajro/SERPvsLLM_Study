@@ -1,0 +1,1 @@
+"wget" -m -e robots=off -p -E -k -K -r -np %1

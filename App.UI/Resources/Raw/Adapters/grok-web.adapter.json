@@ -1,0 +1,45 @@
+{
+  "adapterId": "grok-web-v1",
+  "systemId": "grok",
+  "version": "1.0.0",
+  "startUrl": "https://grok.com",
+  "steps": [
+    {
+      "name": "LoginCheckpoint",
+      "action": "wait",
+      "selector": "",
+      "requiresLogin": true,
+      "isExtractionStep": false
+    },
+    {
+      "name": "PromptInput",
+      "action": "type",
+      "selector": "textarea[aria-label='Ask Grok anything'], textarea[placeholder='How can I help you today?'], textarea, [contenteditable='true']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "SubmitPrompt",
+      "action": "click",
+      "selector": "button[type='submit'][aria-label='Submit'], button[type='submit'], button[aria-label='Submit'], button[aria-label*='Send']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "ResponseLinks",
+      "action": "extract",
+      "selector": "div.response-content-markdown a[href], div.message-bubble a[href], [id^='response-'] a[href], main a[href]",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "div.response-content-markdown, div.message-bubble, [id^='response-'], main",
+    "linkSelector": "div.response-content-markdown a[href], div.message-bubble a[href], [id^='response-'] a[href], main a[href]",
+    "nextPageSelector": null,
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const selectors = \"div.response-content-markdown a[href], div.message-bubble a[href], [id^='response-'] a[href], main a[href]\"; const links=[...document.querySelectorAll(selectors)].map(a=>a.href).filter(Boolean); return JSON.stringify({ links:[...new Set(links)] }); })();"
+  }
+}

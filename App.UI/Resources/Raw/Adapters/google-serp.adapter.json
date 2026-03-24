@@ -1,0 +1,31 @@
+{
+  "adapterId": "google-serp-v1",
+  "systemId": "google",
+  "version": "1.0.0",
+  "startUrl": "https://www.google.com",
+  "steps": [
+    {
+      "name": "SearchInput",
+      "action": "type",
+      "selector": "textarea#APjFqb, textarea[jsname='yZiJbe'], textarea[name='q'], input[name='q'], textarea[aria-label='Pesq.'], textarea[title='Pesquisar'], textarea[aria-label='Search'], textarea[title='Search']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "OrganicLinks",
+      "action": "extract",
+      "selector": "div[data-async-context*='query:'] .MjjYud h3, #search #rso .MjjYud h3, #search h3, #rso h3",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "div[data-async-context*='query:'], #search #rso, #search, #rso, main",
+    "linkSelector": "div[data-async-context*='query:'] .MjjYud h3, #search #rso .MjjYud h3, #search h3, #rso h3",
+    "nextPageSelector": "a#pnnext, #pnnext, a[aria-label='Next page'], a[aria-label='Próxima página'], a[aria-label='Página seguinte']",
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const q=(document.querySelector('textarea[name=\"q\"], input[name=\"q\"]')?.value||'').trim(); const encoded=q?encodeURIComponent(q):''; const roots=[]; if(encoded){ roots.push(...document.querySelectorAll(`div[data-async-context*=\"query:${encoded}\"]`)); } roots.push(...document.querySelectorAll('#search #rso, #search, #rso')); const seenRoots=[]; const uniqRoots=roots.filter(r=>r&&(!seenRoots.includes(r))&&(seenRoots.push(r),true)); const selectors=['.MjjYud h3','.yuRUbf h3','h3']; const anchors=[]; for(const root of uniqRoots){ for(const sel of selectors){ for(const h of root.querySelectorAll(sel)){ const a=h.closest('a'); if(a&&a.href) anchors.push(a); } } if(anchors.length>0) break; } if(anchors.length===0){ for(const h of document.querySelectorAll('#search h3, #rso h3')){ const a=h.closest('a'); if(a&&a.href) anchors.push(a); } } const links=anchors.map(a=>a.href).filter(Boolean).map(h=>{ try { const u=new URL(h, location.href); if (u.hostname.includes('google.') && u.pathname === '/url') { return u.searchParams.get('q') || ''; } return u.href; } catch { return ''; }}).filter(h=>/^https?:\\/\\//i.test(h)); return JSON.stringify({ links:[...new Set(links)] }); })();"
+  }
+}

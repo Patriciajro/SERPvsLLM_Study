@@ -1,0 +1,45 @@
+{
+  "adapterId": "claude-web-v1",
+  "systemId": "claude",
+  "version": "1.0.0",
+  "startUrl": "https://claude.ai",
+  "steps": [
+    {
+      "name": "LoginCheckpoint",
+      "action": "wait",
+      "selector": "",
+      "requiresLogin": true,
+      "isExtractionStep": false
+    },
+    {
+      "name": "PromptInput",
+      "action": "type",
+      "selector": "div[data-testid='chat-input'][contenteditable='true'].ProseMirror, div[data-testid='chat-input'][contenteditable='true'], fieldset:not([inert]) [contenteditable='true'][role='textbox'], textarea[data-testid='chat-input-ssr']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "SubmitPrompt",
+      "action": "click",
+      "selector": "button[type='submit']:not([disabled]), button[aria-label*='Send']:not([disabled]), button[data-testid*='send']:not([disabled])",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "ResponseLinks",
+      "action": "extract",
+      "selector": "main a[href]",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "main",
+    "linkSelector": "main a[href]",
+    "nextPageSelector": null,
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const links=[...document.querySelectorAll('main a[href]')].map(a=>a.href).filter(Boolean); return JSON.stringify({ links }); })();"
+  }
+}

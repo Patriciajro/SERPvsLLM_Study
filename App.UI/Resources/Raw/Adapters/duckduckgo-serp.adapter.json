@@ -1,0 +1,31 @@
+{
+  "adapterId": "duckduckgo-serp-v1",
+  "systemId": "duckduckgo",
+  "version": "1.0.0",
+  "startUrl": "https://duckduckgo.com",
+  "steps": [
+    {
+      "name": "SearchInput",
+      "action": "type",
+      "selector": "input[name='q']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "OrganicLinks",
+      "action": "extract",
+      "selector": "li[data-layout='organic'] h2 a[href], li[data-layout='organic'] a[data-testid='result-title-a'][href], li[data-layout='organic'] a[href*='uddg='], ol.react-results--main li[data-layout='organic'] a[href]",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "#links, ol.react-results--main",
+    "linkSelector": "li[data-layout='organic'] h2 a[href], li[data-layout='organic'] a[data-testid='result-title-a'][href], li[data-layout='organic'] a[href*='uddg='], ol.react-results--main li[data-layout='organic'] a[href]",
+    "nextPageSelector": "#more-results, button.result--more__btn, a.result--more__btn",
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const selectors=['li[data-layout=\"organic\"] h2 a[href]','li[data-layout=\"organic\"] a[data-testid=\"result-title-a\"][href]','li[data-layout=\"organic\"] a[href*=\"uddg=\"]','ol.react-results--main li[data-layout=\"organic\"] a[href]']; const anchors=[...new Set(selectors.flatMap(s=>[...document.querySelectorAll(s)]))]; const blocked=['duckduckgo.com']; const links=anchors.map(a=>a.href).filter(Boolean).map(h=>{ try { const u=new URL(h, location.href); if (blocked.some(b=>u.host===b && !u.searchParams.get('uddg'))) return ''; const uddg=u.searchParams.get('uddg'); if (uddg) { try { return decodeURIComponent(uddg); } catch {} } return u.href; } catch { return ''; }}).filter(h=>/^https?:\\/\\//i.test(h)); return JSON.stringify({ links:[...new Set(links)] }); })();"
+  }
+}

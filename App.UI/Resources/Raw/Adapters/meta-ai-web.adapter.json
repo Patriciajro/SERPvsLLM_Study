@@ -1,0 +1,45 @@
+{
+  "adapterId": "meta-ai-web-v1",
+  "systemId": "meta-ai",
+  "version": "1.0.0",
+  "startUrl": "https://www.meta.ai",
+  "steps": [
+    {
+      "name": "LoginCheckpoint",
+      "action": "wait",
+      "selector": "",
+      "requiresLogin": true,
+      "isExtractionStep": false
+    },
+    {
+      "name": "PromptInput",
+      "action": "type",
+      "selector": "textarea, [contenteditable='true'], input[type='text']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "SubmitPrompt",
+      "action": "click",
+      "selector": "button[type='submit'], button[aria-label*='Send']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "ResponseLinks",
+      "action": "extract",
+      "selector": "main a[href], [role='main'] a[href]",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "main, [role='main']",
+    "linkSelector": "main a[href], [role='main'] a[href]",
+    "nextPageSelector": null,
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const links=[...document.querySelectorAll('main a[href], [role=\"main\"] a[href]')].map(a=>a.href).filter(Boolean); return JSON.stringify({ links }); })();"
+  }
+}

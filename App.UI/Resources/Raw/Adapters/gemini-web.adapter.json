@@ -1,0 +1,45 @@
+{
+  "adapterId": "gemini-web-v1",
+  "systemId": "gemini",
+  "version": "1.0.0",
+  "startUrl": "https://gemini.google.com",
+  "steps": [
+    {
+      "name": "LoginCheckpoint",
+      "action": "wait",
+      "selector": "",
+      "requiresLogin": true,
+      "isExtractionStep": false
+    },
+    {
+      "name": "PromptInput",
+      "action": "type",
+      "selector": "rich-textarea .ql-editor[contenteditable='true'][role='textbox'], rich-textarea .ql-editor[contenteditable='true'], [aria-label='Enter a prompt for Gemini'][contenteditable='true'], [data-placeholder*='Ask Gemini'][contenteditable='true'], textarea, [contenteditable='true']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "SubmitPrompt",
+      "action": "click",
+      "selector": "button.send-button[aria-label='Send message'], button[aria-label='Send message'], button[type='submit'], button[aria-label*='Send']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "ResponseLinks",
+      "action": "extract",
+      "selector": "main a[href], .response a[href]",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "main",
+    "linkSelector": "main a[href], .response a[href]",
+    "nextPageSelector": null,
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const links=[...document.querySelectorAll('main a[href], .response a[href]')].map(a=>a.href).filter(Boolean); return JSON.stringify({ links }); })();"
+  }
+}

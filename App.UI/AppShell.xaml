@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="App.UI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:App.UI.Pages"
+    Shell.NavBarIsVisible="False"
+    Shell.FlyoutBehavior="Disabled"
+    Title="AI vs SERP Retrieval Study">
+
+    <TabBar>
+        <ShellContent Title="Project Hub" Route="project-hub" ContentTemplate="{DataTemplate pages:ProjectHubPage}" />
+        <ShellContent Title="Project Studio" Route="project-studio" ContentTemplate="{DataTemplate pages:ProjectStudioPage}" />
+        <ShellContent Title="Runner" Route="runner" ContentTemplate="{DataTemplate pages:RunnerWorkspacePage}" />
+    </TabBar>
+</Shell>

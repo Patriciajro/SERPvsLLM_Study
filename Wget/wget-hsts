@@ -1,0 +1,17 @@
+# HSTS 1.0 Known Hosts database for GNU Wget.
+# Edit at your own risk.
+# <hostname>	<port>	<incl. subdomains>	<created>	<max-age>
+dl5.volafile.org	0	0	1557579821	1296000
+volafile.org	0	0	1557579846	1296000
+dl7.volafile.net	0	0	1557579844	1296000
+dl6.volafile.net	0	0	1557579843	1296000
+dl5.volafile.net	0	0	1557579846	1296000
+dl4.volafile.net	0	0	1557579842	1296000
+dl3.volafile.org	0	0	1557579821	1296000
+dl1.volafile.org	0	0	1557579772	1296000
+dl7.volafile.org	0	0	1557579677	1296000
+dl6.volafile.org	0	0	1557579689	1296000
+dl2.volafile.net	0	0	1557579804	1296000
+dl4.volafile.org	0	0	1557579676	1296000
+dl1.volafile.net	0	0	1557579846	1296000
+dl3.volafile.net	0	0	1557579844	1296000

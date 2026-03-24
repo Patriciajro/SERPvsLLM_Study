@@ -1,0 +1,31 @@
+{
+  "adapterId": "yahoo-serp-v1",
+  "systemId": "yahoo",
+  "version": "1.0.0",
+  "startUrl": "https://search.yahoo.com",
+  "steps": [
+    {
+      "name": "SearchInput",
+      "action": "type",
+      "selector": "input[name='p'], input#yschsp, input[type='search'], input[placeholder*='Search']",
+      "requiresLogin": false,
+      "isExtractionStep": false
+    },
+    {
+      "name": "OrganicLinks",
+      "action": "extract",
+      "selector": "#web .compTitle h3 a[href], #web h3.title a[href], #web ol li h3 a[href], #results #web .compTitle h3 a[href], #web a[href*='/RU=http']",
+      "requiresLogin": false,
+      "isExtractionStep": true
+    }
+  ],
+  "extraction": {
+    "resultContainerSelector": "#doc, #web, #results, main",
+    "linkSelector": "#web .compTitle h3 a[href], #web h3.title a[href], #web ol li h3 a[href], #results #web .compTitle h3 a[href], #web a[href*='/RU=http']",
+    "nextPageSelector": "a.next, a[rel='next'], a[title='Next page'], a[aria-label='Next page'], a[aria-label*='Next']",
+    "expectedMinLinks": 20
+  },
+  "scripts": {
+    "extractor": "(() => { const selectors=['#web .compTitle h3 a[href]','#web h3.title a[href]','#web ol li h3 a[href]','#results #web .compTitle h3 a[href]','#web a[href*=\"/RU=http\"]']; const anchors=[...new Set(selectors.flatMap(s=>[...document.querySelectorAll(s)]))]; const blocked=['s.yimg.com','search.yahoo.com','video.search.yahoo.com','images.search.yahoo.com','news.search.yahoo.com']; const links=anchors.map(a=>a.href).filter(Boolean).map(h=>{ try { const u=new URL(h, location.href); if (blocked.some(b=>u.host===b)) return ''; return u.href; } catch { return ''; }}).filter(h=>/^https?:\\/\\//i.test(h)); return JSON.stringify({ links:[...new Set(links)] }); })();"
+  }
+}
